@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEM - Smart Education</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+        :root {
+            --primary-blue: #0062ff;
+            --light-blue: #e0ebff;
+            --glass-white: rgba(255, 255, 255, 0.85);
+            --text-dark: #1a1c1e;
+            --text-gray: #6b7280;
+            --glow-1: rgba(0, 98, 255, 0.18);
+            --glow-2: rgba(0, 198, 255, 0.12);
+        }
+
+        @keyframes flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(0, 98, 255, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 98, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 98, 255, 0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Animasi Berkedip */
+        @keyframes blink-animation {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #eef2ff, #ffffff, #e0ebff, #f0f9ff);
+            background-size: 400% 400%;
+            animation: flow 15s ease infinite;
+            color: var(--text-dark);
+            overflow: hidden;
+        }
+
+        .cursor-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--glow-1) 0%, var(--glow-2) 35%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            transform: translate(-50%, -50%);
+            transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+            filter: blur(50px);
+        }
+
+        .container { 
+            background: var(--glass-white); 
+            backdrop-filter: blur(25px);
+            padding: 40px 30px; 
+            width: 90%;
+            max-width: 400px;
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 25px 50px -12px rgba(0, 98, 255, 0.1);
+            text-align: center;
+            animation: float 6s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        h2 { 
+            background: linear-gradient(90deg, #004dc9, #00c6ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            letter-spacing: -1px;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+           
+        }
+
+        /* Style untuk teks instruksi rata kiri */
+        .instruction-box {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .instruction-box p {
+            margin: 0;
+            padding: 0;
+        }
+
+        .tech-info {
+            color: var(--text-gray);
+            font-size: 14px;
+            text-align: center; /* Tetap tengah sesuai permintaan */
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .sub-instruction {
+            color: var(--text-gray);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .blink {
+            animation: blink-animation 1.5s infinite;
+            font-weight: 600;
+          
+        }
+
+        input {
+            width: 100%; padding: 16px; margin-bottom: 15px; border-radius: 16px;
+            background: rgba(248, 250, 255, 0.8); border: 1px solid #e2e8f0;
+            color: var(--text-dark); outline: none; text-align: center; box-sizing: border-box;
+            transition: 0.3s; font-size: 14px;
+        }
+
+        input:focus { border-color: var(--primary-blue); background: white; box-shadow: 0 0 0 4px rgba(0, 98, 255, 0.1); }
+
+        .btn { 
+            padding: 18px; cursor: pointer; border: none; border-radius: 16px; 
+            display: block; margin: 15px auto; font-weight: 700; width: 100;
+            text-transform: uppercase; color: white; transition: 0.4s;
+            letter-spacing: 1px; text-decoration: none;
+        }
+
+        .btn:hover { transform: scale(1.02); filter: brightness(1.1); }
+        .btn-yt { background: linear-gradient(135deg, #ff416c, #ff4b2b); }
+        .btn-push { background: linear-gradient(135deg, #0062ff, #00c6ff); }
+        .btn-wa { background: linear-gradient(135deg, #25d366, #128c7e); }
+        .btn-copy { background: linear-gradient(135deg, #f39c12, #e67e22); }
+        .btn-target { background: linear-gradient(135deg, #2ecc71, #27ae60); animation: pulse-glow 2s infinite; }
+        .btn-clicked { background: #e2e8f0 !important; color: #94a3b8 !important; pointer-events: none; }
+
+        .va-box { 
+            background: #f0f7ff; padding: 25px; border-radius: 20px; 
+            border: 2px dashed var(--primary-blue); color: var(--primary-blue); 
+            font-size: 20px; font-weight: 800; margin: 20px 0;
+        }
+
+        .hidden { display: none !important; }
+
+        .stats-container { margin-top: 30px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+        .stat-badge {
+            font-size: 10px; font-weight: 800; padding: 8px 16px; border-radius: 20px;
+            background: white; border: 1px solid #e2e8f0; color: var(--text-gray);
+            display: flex; align-items: center; gap: 6px; width: fit-content;
+        }
+    </style>
+</head>
+<body>
+
+<div class="cursor-glow" id="glow"></div>
+
+<div class="container">
+    <h2>Daftar Pendidikan STEM</h2>
+    
+    <div id="step1">
+        <!-- Bagian yang diubah -->
+        <span class="tech-info">(science, technology, engineering, maths)</span>
+        
+        <div class="instruction-box">
+            <p class="sub-instruction">#subscribe sebelum mendaftar untuk membuat kami mengajar lebih semangat lagi</p>
+            <p class="sub-instruction blink">#kembali pada halaman ini setelah memberikan subscribe</p>
+        </div>
+
+        <a href="https://www.youtube.com/@firstianbudi/videos?sub_confirmation=1" target="_blank" id="btnSub" class="btn btn-yt">
+            <i class="fab fa-youtube"></i> 1. SUBSCRIBE 
+        </a>
+    </div>
+
+    <!-- Sisa elemen tetap sama -->
+    <div id="step2" class="hidden">
+        <input type="text" id="userName" placeholder="Nama Lengkap">
+        <input type="number" id="userWA" placeholder="WhatsApp (628...)">
+        <button class="btn btn-push" id="btnReg" onclick="handleRegistration()">2. DAFTAR SEKARANG</button>
+    </div>
+
+    <div id="step3" class="hidden">
+        <p>Data tersimpan! Lanjutkan Verifikasi admin untuk program pendidikan.</p>
+        <a href="#" id="waLink" target="_blank" class="btn btn-wa" onclick="showPayment()">
+            <i class="fab fa-whatsapp"></i> 3. Verifikasi
+        </a>
+    </div>
+
+    <div id="step4" class="hidden">
+        <p>Transfer biaya aktivasi ke Virtual Account:</p>
+        <div class="va-box">
+            <small style="font-size: 10px; opacity: 0.7; display: block;">NO. VIRTUAL ACCOUNT</small>
+            <span id="vaNumber">70001087796126529</span><br>
+            <span style="font-size: 14px; font-weight: 400;">Achmad Firstian</span>
+        </div>
+        <button class="btn btn-copy" onclick="copyVA()">4. SALIN VA</button>
+    </div>
+
+    <div id="step5" class="hidden">
+        <p id="statusMsg">Menunggu Verifikasi Pembayaran...</p>
+        <div id="loadingAnim" style="font-size: 11px; color: var(--primary-blue); font-weight: 800; margin-bottom: 15px;">
+            <i class="fas fa-sync fa-spin"></i> REALTIME SYNC ACTIVE
+        </div>
+        <a href="https://sites.google.com/view/motocare2026/home" id="btnFinal" class="btn btn-target hidden">5. BUKA APLIKASI</a>
+    </div>
+
+    <div class="stats-container">
+        <div class="stat-badge"><i class="fas fa-eye"></i> KUNJUNGAN: <span id="visitor-val">0</span></div>
+        <div class="stat-badge"><i class="fas fa-users"></i> PEMAKAI: <span id="user-val">0</span></div>
+    </div>
+</div>
+
+<script>
+    const GLOW = document.getElementById('glow');
+    const UPSTASH_URL = "https://enabled-crayfish-71186.upstash.io"; 
+    const UPSTASH_TOKEN = "gQAAAAAAARYSAAIncDE2MzUzMjQ5Mzg2N2E0YzU2OTUxODJjZWNmY2E2NzkyMXAxNzExODY";
+
+    document.addEventListener('mousemove', (e) => {
+        GLOW.style.left = e.clientX + 'px';
+        GLOW.style.top = e.clientY + 'px';
+    });
+
+    document.getElementById('btnSub').addEventListener('click', function() {
+        this.classList.add('btn-clicked');
+        this.innerHTML = "✓ SUBSCRIBED";
+        setTimeout(() => {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+        }, 1200);
+    });
+
+    async function handleRegistration() {
+        const name = document.getElementById('userName').value;
+        const wa = document.getElementById('userWA').value;
+        if(!name || !wa) return alert("Harap isi semua kolom!");
+
+        const btn = document.getElementById('btnReg');
+        btn.disabled = true;
+        btn.innerHTML = "<i class='fas fa-circle-notch fa-spin'></i> MEMPROSES...";
+
+        const userData = { 
+            nama: name, whatsapp: wa, ver: 0, link: "", 
+            timestamp: new Date().toLocaleString('id-ID') 
+        };
+
+        try {
+            const res = await fetch(`${UPSTASH_URL}/set/STEM_${wa}`, {
+                headers: { Authorization: `Bearer ${UPSTASH_TOKEN}` },
+                method: 'POST',
+                body: JSON.stringify(userData)
+            });
+            if(res.ok) {
+                localStorage.setItem('STEM_wa', wa);
+                document.getElementById('step2').classList.add('hidden');
+                document.getElementById('step3').classList.remove('hidden');
+                const msg = encodeURIComponent(`Halo Admin, saya ${name} ingin aktivasi sistem STEM.`);
+                document.getElementById('waLink').href = `https://wa.me/6287796126529?text=${msg}`;
+            }
+        } catch (e) { alert("Koneksi gagal!"); btn.disabled = false; }
+    }
+
+    function showPayment() {
+        document.getElementById('step3').classList.add('hidden');
+        document.getElementById('step4').classList.remove('hidden');
+    }
+
+    async function copyVA() {
+        const va = document.getElementById('vaNumber').innerText;
+        await navigator.clipboard.writeText(va);
+        alert("Nomor VA disalin!");
+        document.getElementById('step4').classList.add('hidden');
+        document.getElementById('step5').classList.remove('hidden');
+        startPolling(localStorage.getItem('STEM_wa'));
+    }
+
+    function startPolling(wa) {
+        if(!wa) return;
+        const interval = setInterval(async () => {
+            try {
+                const res = await fetch(`${UPSTASH_URL}/get/STEM_${wa}`, {
+                    headers: { Authorization: `Bearer ${UPSTASH_TOKEN}` }
+                });
+                const dataRaw = await res.json();
+                if (dataRaw?.result) {
+                    const user = JSON.parse(dataRaw.result);
+                    if (user.ver == 1) {
+                        clearInterval(interval);
+                        handleNewUser(); 
+                        document.getElementById('statusMsg').innerText = "AKSES TERVERIFIKASI!";
+                        document.getElementById('statusMsg').style.color = "#2ecc71";
+                        document.getElementById('loadingAnim').classList.add('hidden');
+                        document.getElementById('btnFinal').classList.remove('hidden');
+                        if(user.link) document.getElementById('btnFinal').href = user.link;
+                    }
+                }
+            } catch (e) { console.log("Syncing..."); }
+        }, 5000);
+    }
+
+    async function updateStats() {
+        try {
+            const rV = await fetch(`${UPSTASH_URL}/get/STEM_visitor_count`, { headers: { Authorization: `Bearer ${UPSTASH_TOKEN}` } });
+            const dV = await rV.json();
+            document.getElementById('visitor-val').innerText = dV.result || 0;
+
+            const rU = await fetch(`${UPSTASH_URL}/get/STEM_user_count`, { headers: { Authorization: `Bearer ${UPSTASH_TOKEN}` } });
+            const dU = await rU.json();
+            document.getElementById('user-val').innerText = dU.result || 0;
+        } catch (e) {}
+    }
+
+    async function handleVisit() {
+        try {
+            await fetch(`${UPSTASH_URL}/incr/STEM_visitor_count`, { headers: { Authorization: `Bearer ${UPSTASH_TOKEN}` } });
+            updateStats();
+        } catch (e) { updateStats(); }
+    }
+
+    async function handleNewUser() {
+        try {
+            await fetch(`${UPSTASH_URL}/incr/STEM_user_count`, { headers: { Authorization: `Bearer ${UPSTASH_TOKEN}` } });
+            updateStats();
+        } catch (e) {}
+    }
+
+    window.onload = () => {
+        handleVisit();
+        setInterval(updateStats, 5000);
+        const savedWA = localStorage.getItem('STEM_wa');
+        if(savedWA) startPolling(savedWA);
+    };
+</script>
+
+</body>
+</html>
